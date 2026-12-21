@@ -228,7 +228,7 @@
 
       <div class="gomb-sor">
         <a class="gomb" href="#jelentkezes">Jelentkezem</a>
-        <span class="gomb-megjegyzes" data-early-bird-szoveg>Early bird ár június 30-ig: 60 000 Ft</span>
+        <span class="gomb-megjegyzes" data-early-bird-szoveg>Early bird ár június 30-ig: 45 000 Ft</span>
       </div>
     </div>
 
@@ -354,13 +354,13 @@
       <div class="ar" data-ar="early">
         <span class="jelzes" hidden>Most ez érvényes</span>
         <div class="ar-nev">Early bird</div>
-        <div class="osszeg">60 000 Ft</div>
+        <div class="osszeg">45 000 Ft</div>
         <div class="ar-info">2027. június 30-ig jelentkezve</div>
       </div>
       <div class="ar" data-ar="normal">
         <span class="jelzes" hidden>Most ez érvényes</span>
         <div class="ar-nev">Normál ár</div>
-        <div class="osszeg">70 000 Ft</div>
+        <div class="osszeg">55 000 Ft</div>
         <div class="ar-info">2027. július 1-től</div>
       </div>
       <div class="ar">
@@ -494,7 +494,7 @@
     aktiv.querySelector(".jelzes").hidden = false;
     if (!early) {
       document.querySelector('[data-ar="early"]').classList.add("lejart");
-      document.querySelector("[data-early-bird-szoveg]").textContent = "Részvételi díj: 70 000 Ft";
+      document.querySelector("[data-early-bird-szoveg]").textContent = "Részvételi díj: 55 000 Ft";
     }
   })();
 
