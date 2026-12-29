@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotózás árkalkulátor</title>
+<meta name="claude:search" content="Árkalkulátor fotózáshoz: portré, esküvő, körmös versenymunka és rendezvény. A látogató kiválasztja a csomagot, az extrákat és a helyszínt, és azonnal látja a végösszeget és a foglalót. Mélylila oldal, arany kiemeléssel.">
+<meta name="description" content="Kattintsd össze a fotózásod, és rögtön látod a végösszeget. Portré, esküvő, körmös versenymunka és rendezvény.">
+<meta property="og:title" content="Mennyibe kerül a fotózásod?">
+<meta property="og:description" content="Kattintsd össze, és rögtön látod a végösszeget. Viktoria Photo Passion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ej:#3B2A5E;--sotet:#2E2149;--lila:#BFB3E0;--vilagos:#F1EDFA;--szoveg:#DCD5EE;--arany:#E8B923;--turkiz:#3FBFB4;--vonal:rgba(191,179,224,.32);
+--cim:"Cormorant Garamond",Georgia,serif;--alap:"Poppins","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ej);color:var(--szoveg);font:400 16px/1.55 var(--alap);color-scheme:dark}
+a{color:var(--vilagos);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--turkiz);outline-offset:3px}
+h1,h2{font-family:var(--cim);font-weight:600;color:var(--vilagos);line-height:1.08;margin:0}
+h1{font-size:clamp(2.4rem,6vw,3.6rem)}
+h2{font-size:1.7rem}
+p{margin:0}
+.keret{width:min(1120px,100% - 2rem);margin-inline:auto}
+header{padding:clamp(2rem,5vw,3.5rem) 0 1.5rem}
+header p{margin-top:.75rem;max-width:56ch}
+.racs{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(1.5rem,4vw,3.5rem);align-items:start;padding-bottom:3rem}
+fieldset{border:0;margin:0 0 2.25rem;padding:0}
+legend{padding:0;margin-bottom:.9rem;font:600 1.7rem/1.1 var(--cim);color:var(--vilagos)}
+.fajtak{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.lista{display:grid;gap:.6rem}
+.opcio{position:relative;display:block;cursor:pointer}
+.opcio input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.doboz{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:.15rem .85rem;align-items:start;border:1px solid var(--vonal);border-radius:14px;padding:.9rem 1rem;transition:background-color .15s,border-color .15s}
+.fajtak .doboz{display:grid;grid-template-columns:1fr;place-items:center;text-align:center;min-height:56px;padding:.6rem;font-weight:500;color:var(--vilagos)}
+.opcio:hover .doboz{border-color:var(--lila)}
+.opcio input:checked+.doboz{border-color:var(--arany);background:rgba(232,185,35,.1)}
+.opcio input:focus-visible+.doboz{outline:2px solid var(--turkiz);outline-offset:3px}
+.jel{width:20px;height:20px;margin-top:.15rem;border:2px solid var(--lila);border-radius:50%}
+[type=checkbox]+.doboz .jel{border-radius:6px}
+input:checked+.doboz .jel{border-color:var(--arany);background:var(--arany);box-shadow:inset 0 0 0 3px var(--ej)}
+.doboz b,.sor b{font-weight:500;color:var(--vilagos)}
+.ar{font-weight:500;color:var(--vilagos);white-space:nowrap;font-variant-numeric:tabular-nums}
+.doboz small,.sor small{grid-column:2/-1;font-size:.875rem;line-height:1.5}
+.sor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1rem;align-items:center;border:1px solid var(--vonal);border-radius:14px;padding:.75rem 1rem}
+.sor small{display:block}
+.lepteto{display:flex;align-items:center;gap:.25rem}
+.lepteto button{width:44px;height:44px;border-radius:50%;border:1px solid var(--lila);background:none;color:var(--vilagos);font:500 1.35rem/1 var(--alap);cursor:pointer}
+.lepteto button:hover:not(:disabled){border-color:var(--arany);color:var(--arany)}
+.lepteto button:disabled{opacity:.35;cursor:default}
+.lepteto output{min-width:2.4rem;text-align:center;font-weight:600;color:var(--vilagos)}
+.km{margin-top:.6rem}
+.km input{width:7rem;font:500 1rem var(--alap);color:var(--vilagos);background:var(--sotet);border:1px solid var(--lila);border-radius:10px;padding:.65rem .8rem}
+.megj{font-size:.9rem;margin-top:.75rem}
+aside{position:sticky;top:1.25rem;background:var(--sotet);border-radius:18px;padding:1.5rem}
+aside ul{list-style:none;margin:1rem 0;padding:0}
+aside li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--vonal);font-size:.95rem}
+.vegso{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1rem;color:var(--vilagos)}
+.osszeg{font:600 2.7rem/1.15 var(--cim);color:var(--arany);white-space:nowrap;font-variant-numeric:lining-nums}
+.fogl{font-size:.9rem;margin:.35rem 0 1.25rem}
+.gomb{display:block;width:100%;min-height:48px;padding:.8rem 1rem;border-radius:999px;border:1px solid var(--arany);background:var(--arany);color:#1B1405;font:600 1rem/1.4 var(--alap);text-align:center;text-decoration:none;cursor:pointer}
+.gomb:hover{background:#F3CB45}
+.gomb.masod{margin-top:.6rem;background:none;border-color:var(--lila);color:var(--vilagos)}
+.gomb.masod:hover{border-color:var(--arany)}
+.apro{font-size:.85rem;margin-top:1rem}
+.also{display:none}
+footer{border-top:1px solid var(--vonal);padding:1.5rem 0 2rem;font-size:.9rem}
+@media(max-width:860px){
+ .racs{grid-template-columns:minmax(0,1fr)}
+ aside{position:static;scroll-margin-top:1rem}
+ .also{display:flex;position:sticky;bottom:0;justify-content:space-between;align-items:center;gap:1rem;background:var(--sotet);border-top:1px solid var(--vonal);padding:.6rem 1rem}
+ .also span{font-size:.85rem}
+ .also strong{display:block;font:600 1.7rem/1.1 var(--cim);color:var(--arany);font-variant-numeric:lining-nums;white-space:nowrap}
+ .also .gomb{width:auto;min-height:44px;padding:.6rem 1.25rem}
+}
+@media(max-width:560px){.fajtak{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="keret">
+  <h1>Mennyibe kerül a fotózásod?</h1>
+  <p>Kattintsd össze, mire van szükséged, és rögtön látod a végösszeget. Ha tetszik, egy gombnyomással el is küldheted nekem.</p>
+</header>
+
+<main class="keret racs">
+  <form id="urlap">
+    <fieldset><legend>Mit fotózzunk?</legend><div class="fajtak" id="fajtak"></div></fieldset>
+    <fieldset><legend>Melyik csomag illik hozzád?</legend><div class="lista" id="csomagok"></div></fieldset>
+    <fieldset id="extra-resz"><legend>Kérsz még valamit?</legend><div class="lista" id="extrak"></div></fieldset>
+    <fieldset id="hely-resz"><legend>Hol fotózzunk?</legend>
+      <div class="lista" id="helyek"></div>
+      <div class="sor km" id="km-sor">
+        <label for="km"><b>Hány km-re van Érdtől?</b><small>Egy irányban, közúton. 200 Ft/km oda-vissza.</small></label>
+        <input id="km" type="number" inputmode="numeric" min="51" max="1000" step="1" placeholder="pl. 95" aria-describedby="km-hiba">
+      </div>
+      <p class="megj" id="km-hiba" role="status"></p>
+    </fieldset>
+    <p class="megj" id="muterem">Ez a fotózás az érdi műteremben van, kiszállási díj nincs.</p>
+  </form>
+
+  <aside id="osszesito" aria-labelledby="ossz-cim">
+    <h2 id="ossz-cim">A te fotózásod</h2>
+    <ul id="tetelek"></ul>
+    <div class="vegso"><span id="vegso-cimke">Végösszeg</span><span class="osszeg" id="osszeg" aria-live="polite"></span></div>
+    <p class="fogl" id="foglalo"></p>
+    <a class="gomb" id="level" href="#">Érdekel, írok Vikinek</a>
+    <button class="gomb masod" id="masol" type="button">Összeállítás másolása</button>
+    <p class="apro" id="masol-uzenet" role="status" hidden></p>
+    <p class="apro">A gomb a leveleződet nyitja meg, benne az összeállítással. Ha nem nyílik meg, másold ki, és küldd el ide: <a href="mailto:info@viktoriaphotopassion.com">info@viktoriaphotopassion.com</a></p>
+    <p class="apro">Alanyi adómentes vállalkozó vagyok, az árakra nem jön ÁFA. A kalkulátor tájékoztató jellegű, a pontos részleteket mindig együtt beszéljük meg.</p>
+  </aside>
+</main>
+
+<div class="also"><span><span id="also-cimke">Végösszeg</span><strong id="also-osszeg"></strong></span><a class="gomb" href="#osszesito" id="also-gomb">Összesítő</a></div>
+
+<footer class="keret">Kíváncsi vagy a képeimre? <a href="https://www.viktoriaphotopassion.com/">viktoriaphotopassion.com</a></footer>
+
+<script>
+{
+/* ===== ÁRAK: ha változik valami, csak ezt a részt kell átírni ===== */
+const EMAIL = "info@viktoriaphotopassion.com";
+const FOGLALO = { szazalek: 20, minimum: 10000 };
+const KM_DIJ = 200;        // Ft/km, oda-vissza számolva
+const KM_HATAR = 50;       // eddig fix a kiszállás
+const HELYEK = [
+  { id: "muterem", nev: "Érdi műterem", ar: 0, csakPortre: true },
+  { id: "erd", nev: "Érd és kb. 15 km-es környéke", info: "Például Diósd, Tárnok, Sóskút, Százhalombatta", ar: 0 },
+  { id: "bp", nev: "Budapest, vagy Érdtől 50 km-ig", info: "Például Páty, Szentendre, Szigetmonostor, Agárd", ar: 10000 },
+  { id: "tavol", nev: "50 km-nél messzebb", info: "Például Veszprém, ez kb. 38 000 Ft", ar: null }
+];
+// Extrák: "db" = léptethető darabszám, "pipa" = be- és kikapcsolható.
+const KEP = ar => ({ id: "kep", tipus: "db", nev: "Extra retusált kép", info: "A csomagban lévő képeken felül", ar, max: 50 });
+const CIMLAP = { id: "cimlap", tipus: "pipa", nev: "Címlap kiegészítő", info: "Megjelenés egy nemzetközi fotómagazin címlapján, és A3-as vászonkép a faladra", ar: 70000 };
+const ORA = { id: "ora", tipus: "db", nev: "Extra óra", info: "Ha tovább maradnék veletek", ar: 30000, max: 8 };
+const PAROS = { id: "paros", tipus: "pipa", nev: "Páros kreatív fotózás egy külön napon", info: "90 perc, 20 retusált kép. A kiszállás egy alkalomra szól, ha ez máshol lesz, megbeszéljük.", ar: 80000 };
+const FAJTAK = [
+  { id: "portre", nev: "Portré", csomagok: [
+    { id: "mini", nev: "Mini", info: "25 perc, 3 retusált kép. Csak a meghirdetett mini napokon, az érdi műteremben.", ar: 35000, extrak: [KEP(4000)], hely: false },
+    { id: "normal", nev: "Normál", info: "60 perc, 10 retusált kép", ar: 70000, extrak: [KEP(4000), CIMLAP], hely: true, alap: true },
+    { id: "plusz", nev: "Plusz", info: "120 perc, 15 retusált kép, több szett. Cosplay és jelmez is belefér.", ar: 100000, extrak: [KEP(4000), CIMLAP], hely: true }
+  ]},
+  { id: "eskuvo", nev: "Esküvő", csomagok: [
+    { id: "kis", nev: "Kis esküvő", info: "3 óra, kb. 120 kép. Szertartás, gratuláció, csoportképek és 30 perc páros fotózás.", ar: 110000, extrak: [ORA, PAROS], hely: true, alap: true },
+    { id: "fel", nev: "Fél nap", info: "6 óra, kb. 250 kép. A készülődés végétől a vacsoráig.", ar: 230000, extrak: [ORA, PAROS], hely: true },
+    { id: "egesz", nev: "Egész nap", info: "8 óra, kb. 350 kép. Egy vagy két szertartás, vacsora, tánc, tortavágás.", ar: 300000, extrak: [ORA, PAROS], hely: true },
+    { id: "csakparos", nev: "Csak páros kreatív", info: "90 perc külön napon, 20 retusált kép. Jegyesfotónak is jó. Ha az esküvőt is én fotózom, válassz fent esküvőt, és ott add hozzá.", ar: 110000, extrak: [], hely: true }
+  ]},
+  { id: "kormos", nev: "Körmös versenymunka", csomagok: [
+    { id: "kormos", nev: "Körmös versenymunka", info: "2 óra az érdi műteremben, 2 retusált kép", ar: 60000, extrak: [KEP(5000)], hely: false, alap: true }
+  ]},
+  { id: "rendezveny", nev: "Rendezvény", csomagok: [
+    { id: "tanc", nev: "Színpadi táncműsor", info: "3 óra, 20 műsorszám és csoportképek, kb. 300–500 kép", ar: 100000,
+      extrak: [{ id: "szam", tipus: "db", nev: "Műsorszám 20 felett", info: "Ha például 28 szám lesz, állítsd 8-ra", ar: 4000, max: 100 }], hely: true, alap: true },
+    { id: "oras", nev: "Workshop, koncert, konferencia", info: "35 000 Ft/óra, legalább 2 óra", ar: 70000,
+      extrak: [{ id: "tovabbi", tipus: "db", nev: "További óra", info: "A 2 órán felül", ar: 35000, max: 22 }], hely: true }
+  ]}
+];
+/* ===== ÁRAK VÉGE ===== */
+
+const $ = id => document.getElementById(id);
+const ft = n => String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0Ft";
+const s = { fajta: "portre", csomag: {}, extra: {}, hely: "" };
+FAJTAK.forEach(f => s.csomag[f.id] = f.csomagok.find(c => c.alap).id);
+
+const fajta = () => FAJTAK.find(f => f.id === s.fajta);
+const csomag = () => fajta().csomagok.find(c => c.id === s.csomag[s.fajta]);
+const kulcs = e => s.fajta + "-" + e.id;
+const helyek = () => HELYEK.filter(h => !h.csakPortre || s.fajta === "portre");
+const hely = () => helyek().find(h => h.id === s.hely) || helyek()[0];
+
+const opcio = (tipus, nev, id, ertek, be, cim, info, ar) =>
+  `<label class="opcio"><input type="${tipus}" name="${nev}" id="${id}" value="${ertek}"${be ? " checked" : ""}><span class="doboz"><span class="jel"></span><b>${cim}</b><span class="ar">${ar}</span>${info ? `<small>${info}</small>` : ""}</span></label>`;
+
+function rajzol() {
+  const f = fajta(), c = csomag();
+  $("fajtak").innerHTML = FAJTAK.map(x => `<label class="opcio"><input type="radio" name="fajta" id="f-${x.id}" value="${x.id}"${x === f ? " checked" : ""}><span class="doboz">${x.nev}</span></label>`).join("");
+  $("csomagok").innerHTML = f.csomagok.map(x => opcio("radio", "csomag", "c-" + x.id, x.id, x === c, x.nev, x.info, ft(x.ar))).join("");
+  $("extra-resz").hidden = !c.extrak.length;
+  $("extrak").innerHTML = c.extrak.map(e => {
+    const v = s.extra[kulcs(e)] || 0;
+    if (e.tipus === "pipa") return opcio("checkbox", "extra", "e-" + e.id, e.id, v, e.nev, e.info, "+" + ft(e.ar));
+    return `<div class="sor"><div><b>${e.nev}</b><small>${e.info}. ${ft(e.ar)}/db</small></div><div class="lepteto" role="group" aria-label="${e.nev}"><button type="button" id="m-${e.id}" data-e="${e.id}" data-d="-1" aria-label="Kevesebb"${v ? "" : " disabled"}>−</button><output aria-live="polite">${v}</output><button type="button" id="p-${e.id}" data-e="${e.id}" data-d="1" aria-label="Több"${v < e.max ? "" : " disabled"}>+</button></div></div>`;
+  }).join("").replace(/(Extra óra.*?|További óra.*?)\/db/g, "$1/óra").replace(/(Műsorszám.*?)\/db/g, "$1/szám");
+  $("hely-resz").hidden = !c.hely;
+  $("muterem").hidden = c.hely;
+  $("helyek").innerHTML = helyek().map(h => opcio("radio", "hely", "h-" + h.id, h.id, h === hely(), h.nev, h.info, h.ar === null ? "200\u00a0Ft/km" : h.ar ? "+" + ft(h.ar) : "Benne van")).join("");
+  szamol();
+}
+
+let szoveg = "";
+function szamol() {
+  const c = csomag(), t = [[fajta().nev === c.nev ? c.nev : `${fajta().nev}, ${c.nev}`, c.ar]];
+  for (const e of c.extrak) {
+    const v = Number(s.extra[kulcs(e)] || 0);
+    if (v) t.push([e.tipus === "db" ? `${e.nev}, ${v}\u00a0${/óra/.test(e.nev) ? "óra" : "db"}` : e.nev, v * e.ar]);
+  }
+  let hianyzik = false, hiba = "";
+  const tavol = c.hely && hely().ar === null;
+  $("km-sor").hidden = !tavol;
+  if (tavol) {
+    const nyers = $("km").value, km = Math.round(Number(nyers));
+    if (nyers && km > KM_HATAR && km <= 1000) t.push([`Kiszállás, ${km} km Érdtől`, km * 2 * KM_DIJ]);
+    else {
+      hianyzik = true;
+      t.push(["Kiszállás", null]);
+      hiba = !nyers ? "Írd be a távolságot, és hozzáadom a kiszállást." : km > 1000 ? "Ilyen messzire egyedi ajánlatot adok, írj nyugodtan." : "50 km-ig a fix díj él, válaszd fent a „Budapest, vagy Érdtől 50 km-ig” lehetőséget.";
+    }
+  } else if (c.hely) t.push([hely().id === "muterem" ? "Érdi műterem" : `Kiszállás: ${hely().nev}`, hely().ar]);
+  else t.push(["Érdi műterem", 0]);
+  $("km-hiba").textContent = hiba;
+  $("km-hiba").hidden = !hiba;
+
+  const ossz = t.reduce((a, x) => a + (x[1] || 0), 0);
+  const fogl = Math.max(FOGLALO.minimum, Math.round(ossz * FOGLALO.szazalek / 100));
+  const ar = x => x === null ? "még hiányzik" : x ? ft(x) : "benne van";
+  const cimke = hianyzik ? "Kiszállás nélkül" : "Végösszeg";
+  $("tetelek").innerHTML = t.map(([n, a]) => `<li><span>${n}</span><span class="ar">${ar(a)}</span></li>`).join("");
+  $("vegso-cimke").textContent = $("also-cimke").textContent = cimke;
+  $("osszeg").textContent = $("also-osszeg").textContent = ft(ossz);
+  const f = `Ebből a foglaló ${ft(fogl)}`;
+  $("foglalo").textContent = hianyzik ? "A foglalót a kiszállással együtt számolom ki." : f + ", a többit legkésőbb a fotózás napján kell fizetni.";
+  szoveg = t.map(([n, a]) => `- ${n}: ${ar(a)}`).join("\n") + `\n${cimke}: ${ft(ossz)}` + (hianyzik ? "" : `\n${f}`);
+  szoveg = szoveg.replace(/\u00a0/g, " ");
+  const level = `Szia Viki!\n\nEzt raktam össze a kalkulátorban:\n\n${szoveg}\n\nIdőpont, amire gondoltam: \nHelyszín: \nA nevem: \nTelefonszámom: \n`;
+  $("level").href = `mailto:${EMAIL}?subject=${encodeURIComponent("Érdeklődés: " + t[0][0])}&body=${encodeURIComponent(level.replace(/\n/g, "\r\n"))}`;
+  $("masol-uzenet").hidden = true;
+}
+
+function ujra(id) { rajzol(); const e = $(id); if (e) (e.disabled ? e.parentElement.querySelector("button:not(:disabled)") : e).focus({ preventScroll: true }); }
+
+$("urlap").addEventListener("submit", e => e.preventDefault());
+$("urlap").addEventListener("change", e => {
+  const i = e.target;
+  if (i.name === "fajta") { s.fajta = i.value; history.replaceState(null, "", "#" + i.value); }
+  else if (i.name === "csomag") s.csomag[s.fajta] = i.value;
+  else if (i.name === "hely") s.hely = i.value;
+  else if (i.name === "extra") s.extra[s.fajta + "-" + i.value] = i.checked ? 1 : 0;
+  else return;
+  ujra(i.id);
+});
+$("km").addEventListener("input", szamol);
+$("extrak").addEventListener("click", e => {
+  const b = e.target.closest("button[data-e]");
+  if (!b) return;
+  const x = csomag().extrak.find(y => y.id === b.dataset.e), k = kulcs(x);
+  s.extra[k] = Math.min(x.max, Math.max(0, (s.extra[k] || 0) + Number(b.dataset.d)));
+  ujra(b.id);
+});
+$("also-gomb").addEventListener("click", e => { e.preventDefault(); $("osszesito").scrollIntoView(); });
+$("masol").addEventListener("click", async () => {
+  let u = "Kimásoltam, már csak be kell illesztened.";
+  try { await navigator.clipboard.writeText(szoveg); } catch { u = "Nem sikerült a másolás. Jelöld ki fent a tételeket, vagy készíts róla képernyőképet."; }
+  $("masol-uzenet").textContent = u; $("masol-uzenet").hidden = false;
+});
+// Közvetlen link egy-egy fajtához: .../kalkulator/#eskuvo, #portre, #kormos, #rendezveny
+function linkbol() { const h = location.hash.slice(1); if (FAJTAK.some(f => f.id === h)) s.fajta = h; rajzol(); }
+addEventListener("hashchange", linkbol);
+linkbol();
+}
+</script>
+</body>
+</html>
